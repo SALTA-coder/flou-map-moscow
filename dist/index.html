@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#ededeb"><meta name="description" content="Карта винтажных магазинов, секонд-хендов и концепт-сторов Москвы. Адреса, ассортимент и маршруты.">
+<title>FLOU MAP — магазины Москвы</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="leaflet.css"><link rel="stylesheet" href="style.css">
+<script src="leaflet.js" defer></script><script src="data.js" defer></script><script src="app.js" defer></script>
+</head>
+<body>
+<header class="header">
+<a class="brand" href="#" aria-label="FLOU MAP — открыть карту"><span class="wordmark">flou</span><span class="brand-caption">map</span></a>
+<span class="header-location">Москва</span>
+<nav aria-label="Навигация"><button class="nav active" data-view="explore">Карта</button><button class="nav" data-view="about">О карте</button></nav>
+<div class="header-actions"><button class="favorites-button" data-view="favorites" aria-label="Избранное"><span data-icon="heart"></span><span class="action-label">Избранное</span><span id="favCount" class="count">0</span></button><button class="route-header" data-view="route" aria-label="Маршрут"><span data-icon="route"></span><span class="action-label">Маршрут</span><span id="routeCount" class="count">0</span></button></div>
+</header>
+<main class="workspace">
+<section class="map-section" aria-label="Интерактивная карта магазинов Москвы">
+<h1 class="sr-only">Карта магазинов Москвы</h1><div id="map"></div>
+<div class="map-toolbar"><button id="zoomIn" aria-label="Приблизить карту" title="Приблизить">+</button><button id="zoomOut" aria-label="Отдалить карту" title="Отдалить">−</button><span></span><button id="fitMap" aria-label="Показать все магазины" title="Все магазины"><span data-icon="focus"></span></button><button id="locate" aria-label="Моё местоположение" title="Моё местоположение"><span data-icon="locate"></span></button><button id="discover" aria-label="Открыть случайный магазин" title="Случайный магазин"><span data-icon="shuffle"></span></button></div>
+<div class="map-note" id="mapNote" hidden></div><div class="legend sr-only" aria-live="polite"></div>
+<button class="mobile-panel-toggle" id="mobilePanel" aria-expanded="false" aria-controls="sidebar"><span data-icon="list"></span>Магазины <span id="mobileCount">23</span></button>
+</section>
+<aside class="sidebar" id="sidebar" aria-label="Магазины и фильтры">
+<div id="exploreView" class="panel-view">
+<div class="panel-controls"><div class="panel-intro"><div class="panel-title"><h2 id="panelTitle">Магазины</h2><span id="resultsCount" class="results-count">23</span></div></div>
+<div class="filters"><label class="search"><span data-icon="search"></span><input id="search" type="search" autocomplete="off" placeholder="Название, адрес, метро" aria-label="Поиск магазина"><kbd>/</kbd></label>
+<div class="type-filters" aria-label="Тип магазина"><button class="chip selected" data-type="all" aria-pressed="true">Все</button><button class="chip" data-type="vintage" aria-pressed="false">Винтаж</button><button class="chip" data-type="concept" aria-pressed="false">Концепт-сторы</button><button class="chip" data-type="second" aria-pressed="false">Секонд-хенд</button></div>
+<div class="select-filters"><label><select id="budget" aria-label="Бюджет"><option value="all">Любой бюджет</option><option value="1">₽ · Бюджетный</option><option value="2">₽₽ · Средний</option><option value="3">₽₽₽ · Высокий</option></select></label><label><select id="category" aria-label="Категория товаров"><option value="all">Все товары</option><option value="Одежда">Одежда</option><option value="Обувь">Обувь</option><option value="Украшения">Украшения</option><option value="Аксессуары">Аксессуары</option></select></label></div>
+<div class="active-filter-bar" id="activeFilters" hidden><span>С учётом фильтров</span><button id="resetFilters">Сбросить</button></div></div></div>
+<div id="storeList" class="store-list"></div>
+<footer class="list-footer"><button data-view="about">Источники и фотографии</button></footer>
+</div>
+<div id="detailView" class="panel-view" hidden></div>
+<div id="routeView" class="panel-view" hidden></div>
+<section id="aboutView" class="panel-view about-view" hidden><button class="back-button" data-back-explore><span data-icon="chevron"></span>Магазины</button><div class="about-content"><h2>О карте</h2><p>FLOU MAP — карта независимых модных магазинов Москвы: винтаж, секонд-хенды и концепт-сторы.</p><p>Карточки содержат адрес, ассортимент, ценовую категорию и ссылку на источник. Несколько магазинов можно добавить в маршрут и открыть пеший путь в Яндекс Картах.</p><h3>Данные</h3><p>Стартовая подборка составлена по открытым источникам. Адреса и ассортимент проверены 3 декабря 2026 года. Перед визитом уточни часы работы у магазина.</p><p>Ценовые категории — ориентировочная оценка, а не актуальный прайс. Вход в магазин лучше уточнить в навигаторе.</p><h3>Фотографии</h3><p>Фотографии взяты с официальных сайтов магазинов; источник указан в карточке. Для мест без доступного фото оставлено пустое поле. Авторские фотографии и заметки можно добавить после посещений.</p><h3>Сохранение</h3><p>Избранное и маршрут хранятся в этом браузере.</p><p class="about-credit">Картографические данные — <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a>.</p></div></section>
+</aside>
+</main>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<noscript><div class="noscript">Для работы карты включи JavaScript в браузере.</div></noscript>
+</body></html>
